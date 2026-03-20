@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="margin-bottom: 30px;">
+    <!-- 替换后的图书图标 + 标题 -->
+    <h2 style="color: #8c5c3d; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+        <img src="{{ url_for('static', filename='book-icon.png') }}" style="width: 32px; height: 32px;">
+        图书管理
+    </h2>
+
+    <div style="display: flex; gap:15px; margin-bottom: 20px; flex-wrap: wrap;">
+        <a href="/add" style="background:#b17a4b; color:white; padding:10px 20px; border-radius:8px; text-decoration:none;">➕ 添加图书</a>
+    </div>
+
+    <form method="GET" style="display:flex; gap:10px; margin-bottom:25px; flex-wrap:wrap;">
+        <input type="text" name="search" placeholder="搜索书名" value="{{ search }}"
+            style="flex:1; padding:10px; border:2px solid #d4b996; border-radius:8px; background:#fffaf2;">
+        <select name="category_id"
+            style="padding:10px; border:2px solid #d4b996; border-radius:8px; background:#fffaf2;">
+            <option value="0">全部分类</option>
+            {% for c in categories %}
+            <option value="{{ c.id }}" {% if c.id == category_id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" style="background:#8c5c3d; color:white; padding:10px 20px; border:none; border-radius:8px;">搜索</button>
+    </form>
+</div>
+
+<div style="background:rgba(255,250,242,0.9); border-radius:12px; border:2px solid #d4b996; overflow:hidden;">
+    <table style="width:100%; border-collapse:collapse;">
+        <tr style="background:#f6e9d9;">
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">ID</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">书名</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">作者</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">ISBN</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">库存</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">分类</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">操作</th>
+        </tr>
+        {% for book in books %}
+        <tr style="border-bottom:1px solid #e9d7c1;">
+            <td style="padding:12px;">{{ book.id }}</td>
+            <td style="padding:12px; font-weight:bold;">{{ book.title }}</td>
+            <td style="padding:12px;">{{ book.author }}</td>
+            <td style="padding:12px;">{{ book.isbn }}</td>
+            <td style="padding:12px;">{{ book.stock }}</td>
+            <td style="padding:12px;">
+                <span style="background:#d4b996; padding:4px 8px; border-radius:6px; font-size:12px;">{{ book.category.name }}</span>
+            </td>
+            <td style="padding:12px; display:flex; gap:8px;">
+                <a href="/borrow/{{ book.id }}" style="background:#007bff; color:white; padding:6px 10px; border-radius:6px; text-decoration:none; font-size:12px;">借阅</a>
+                <a href="/delete/{{ book.id }}" style="background:#e63946; color:white; padding:6px 10px; border-radius:6px; text-decoration:none; font-size:12px;">删除</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

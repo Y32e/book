@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- 替换后的标题 + 本地图标 -->
+<h2 style="color:#8c5c3d; margin-bottom:25px; display: flex; align-items: center; gap: 10px;">
+    <img src="{{ url_for('static', filename='borrow-icon.png') }}" style="width: 32px; height: 32px;">
+    借阅记录
+</h2>
+
+<div style="background:rgba(255,250,242,0.9); border-radius:12px; border:2px solid #d4b996; overflow:hidden;">
+    <table style="width:100%; border-collapse:collapse;">
+        <tr style="background:#f6e9d9;">
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">ID</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">书名</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">借阅人</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">借阅时间</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">归还时间</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">状态</th>
+            <th style="padding:12px; text-align:left; color:#8c5c3d;">操作</th>
+        </tr>
+        {% for b in borrows %}
+        <tr style="border-bottom:1px solid #e9d7c1;">
+            <td style="padding:12px;">{{ b.id }}</td>
+            <td style="padding:12px; font-weight:bold;">{{ b.book.title }}</td>
+            <td style="padding:12px;">{{ b.username }}</td>
+            <td style="padding:12px; font-size:12px;">{{ b.borrow_time.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td style="padding:12px; font-size:12px;">
+                {% if b.return_time %}
+                {{ b.return_time.strftime('%Y-%m-%d %H:%M') }}
+                {% else %} - {% endif %}
+            </td>
+            <td style="padding:12px;">
+                {% if b.returned %}
+                <span style="color:green;">已归还</span>
+                {% else %}
+                <span style="color:red;">未归还</span>
+                {% endif %}
+            </td>
+            <td style="padding:12px;">
+                {% if not b.returned %}
+                <a href="/return/{{ b.id }}" style="background:#28a745; color:white; padding:6px 10px; border-radius:6px; text-decoration:none; font-size:12px;">归还</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

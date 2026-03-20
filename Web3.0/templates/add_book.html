@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 style="color:#8c5c3d; margin-bottom:25px;">➕ 添加图书</h2>
+
+<div style="background:rgba(255,250,242,0.9); padding:30px; border-radius:12px; border:2px solid #d4b996; max-width:500px;">
+    <form method="POST" style="display:flex; flex-direction:column; gap:15px;">
+        <div>
+            <label style="display:block; margin-bottom:6px; color:#8c5c3d; font-weight:bold;">书名</label>
+            <input type="text" name="title" required style="width:100%; padding:10px; border:2px solid #d4b996; border-radius:8px; background:#fffaf2;">
+        </div>
+        <div>
+            <label style="display:block; margin-bottom:6px; color:#8c5c3d; font-weight:bold;">作者</label>
+            <input type="text" name="author" required style="width:100%; padding:10px; border:2px solid #d4b996; border-radius:8px; background:#fffaf2;">
+        </div>
+        <div>
+            <label style="display:block; margin-bottom:6px; color:#8c5c3d; font-weight:bold;">ISBN</label>
+            <input type="text" name="isbn" style="width:100%; padding:10px; border:2px solid #d4b996; border-radius:8px; background:#fffaf2;">
+        </div>
+        <div>
+            <label style="display:block; margin-bottom:6px; color:#8c5c3d; font-weight:bold;">库存</label>
+            <input type="number" name="stock" value="1" required style="width:100%; padding:10px; border:2px solid #d4b996; border-radius:8px; background:#fffaf2;">
+        </div>
+        <div>
+            <label style="display:block; margin-bottom:6px; color:#8c5c3d; font-weight:bold;">分类</label>
+            <select name="category_id" required style="width:100%; padding:10px; border:2px solid #d4b996; border-radius:8px; background:#fffaf2;">
+                {% for c in categories %}
+                <option value="{{ c.id }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" style="background:#b17a4b; color:white; padding:10px; border:none; border-radius:8px; margin-top:10px;">确认添加</button>
+    </form>
+</div>
+{% endblock %}

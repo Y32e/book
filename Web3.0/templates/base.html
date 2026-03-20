@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>国风图书管理系统</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #f8f2e9;
+            /* 本地静态图片 - 替换成你的图片名 */
+            background-image: url("{{ url_for('static', filename='bg-base.png') }}");
+            background-size: cover;
+            background-position: center; /* 国风图居中更美观 */
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 20px;
+            color: #3a2e2e;
+        }
+        .nav {
+            background: rgba(255,250,242,0.95);
+            padding: 16px 30px;
+            border-radius: 10px;
+            border: 2px solid #d4b996;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .nav a {
+            color: #8c5c3d;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 6px 0;
+        }
+        .nav a:hover {
+            color: #b17a4b;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/books">图书列表</a>
+            <a href="/add">添加图书</a>
+            <a href="/borrows">借阅记录</a>
+            <a href="/logout" style="margin-left:auto; color:#e63946;">退出登录</a>
+        </div>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #f8f2e9;
+            /* 换成本地静态图片 */
+            background-image: url("{{ url_for('static', filename='bg-login.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .login-box {
+            background: rgba(255, 250, 242, 0.95);
+            border: 2px solid #d4b996;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 20px rgba(130, 90, 60, 0.2);
+        }
+        .title {
+            text-align: center;
+            font-size: 32px;
+            color: #8c5c3d;
+            margin-bottom: 35px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+        .form-item {
+            margin-bottom: 20px;
+        }
+        .form-item label {
+            display: block;
+            color: #8c5c3d;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .form-item input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #d4b996;
+            border-radius: 8px;
+            background: #fffaf2;
+            font-size: 16px;
+            color: #3a2e2e;
+        }
+        .form-item input:focus {
+            outline: none;
+            border-color: #b17a4b;
+            box-shadow: 0 0 8px rgba(209, 172, 138, 0.3);
+        }
+        .login-btn {
+            width: 100%;
+            background: #b17a4b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .login-btn:hover {
+            background: #8c5c3d;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(130, 90, 60, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1 class="title">🔐 管理员登录</h1>
+        <form method="POST" action="/login">
+            <div class="form-item">
+                <label>用户名</label>
+                <input type="text" name="username" placeholder="请输入用户名" required>
+            </div>
+            <div class="form-item">
+                <label>密码</label>
+                <input type="password" name="password" placeholder="请输入密码" required>
+            </div>
+            <button type="submit" class="login-btn">登录</button>
+        </form>
+    </div>
+</body>
+</html>
